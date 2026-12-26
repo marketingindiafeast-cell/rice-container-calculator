@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Container Bag Calculator | Indiafeast Millers</title>
+<meta name="description" content="Free calculator: enter a bag size and net tonnes to see how many rice bags you need for a 20ft container.">
+<style>
+body{margin:0;background:#f7f0e2;color:#3a2413;font:17px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px}
+h1{color:#7a1418;font:700 34px/1.2 Georgia,serif}
+h2{color:#7a1418;font:700 23px/1.3 Georgia,serif;margin-top:36px}
+label{display:block;font-weight:600;margin-top:16px}
+input,select{width:100%;box-sizing:border-box;padding:11px;font:inherit;border:1px solid #8a6a45;border-radius:6px;background:#fff;color:inherit}
+output{display:block;margin-top:22px;padding:18px;background:#7a1418;color:#fff;border-radius:6px;font-size:20px}
+a{color:#7a1418;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Rice Container Bag Calculator</h1>
+<p>Enter your bag size and the net weight you want to ship. The result shows how many bags to order and whether that weight is normal for a 20ft container.</p>
+<label for="p">Packing</label>
+<select id="p"><option value="b">Bulk bags (25 to 50 kg)</option><option value="c">Small retail packs in cartons</option></select>
+<label for="k">Bag or pack size in kg</label>
+<input id="k" type="number" min="0.5" step="0.5" value="25">
+<label for="t">Net weight in tonnes</label>
+<input id="t" type="number" min="1" step="0.5" value="25">
+<output id="r" for="p k t"></output>
+<h2>What the numbers mean</h2>
+<p>A 20ft container of rice in bulk bags usually carries about 24 to 27 tonnes. Small retail packs in cartons take more space, so the same container holds about 18 to 22 tonnes. Road weight limits in your country can lower these figures.</p>
+<h2>Before you place the order</h2>
+<ul>
+<li>Order a few spare printed bags in case some tear during packing.</li>
+<li>Ask for the gross weight too, because bags and cartons add to the load.</li>
+<li>Compare freight cost per tonne, not per container.</li>
+</ul>
+<p>Made by Indiafeast Millers, a <a href="https://www.indiafeast.com/">bulk basmati rice supplier</a> in New Delhi. Figures are approximate, so confirm the final load with your shipping line.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function calc(){
+  var k=parseFloat($("k").value),t=parseFloat($("t").value),c=$("p").value==="c";
+  if(!(k>0)||!(t>0)){$("r").textContent="Enter a bag size and weight above zero.";return}
+  var n=Math.ceil(t*1000/k),lo=c?18:24,hi=c?22:27;
+  var note=t>hi?"This is above the usual load for one 20ft container.":t<lo?"This is below the usual full load, so there may be room for more.":"This is a normal load for one 20ft container.";
+  $("r").textContent=n.toLocaleString("en")+" bags. "+note;
+}
+["p","k","t"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+</script>
+</body>
+</html>
